@@ -46,4 +46,10 @@ app.get('/api/markets/:sport', (req,res) => {
   res.json({markets:result});
 });
 
-app.listen(PORT, () => console.log(`BET PRO AI API escuchando en http://localhost:${PORT}`));
+app.use(express.static('dist'));
+
+app.get('*', (_req, res) => {
+  res.sendFile('index.html', { root: 'dist' });
+});
+
+app.listen(PORT, () => console.log('BET PRO AI escuchando en el puerto', PORT));
